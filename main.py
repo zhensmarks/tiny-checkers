@@ -8,7 +8,7 @@ W=[0,0,2,4,7,11,16,0]
 AD=[(255<<8*r,W[r],W[7-r])for r in range(1,7)]
 Q=[i>>2<<3|((i&3)<<1|i>>2&1)for i in range(32)]
 L=[[[r*8+f if 0<=r<8>f>=0 else -1 for r,f in[((s>>3)+2*a,(s&7)+2*b)]][0]for a,b in((1,1),(1,-1),(-1,-1),(-1,1))]for s in range(64)]
-MT=99999;N=0;LM=18000;TT={}
+MT=99999;N=0;LM=19000;TT={}
 def C(u,t,o,k,bl):
  if bl:d=((((u&U9)<<9)&t&U9)<<9)|((((u&U7)<<7)&t&U7)<<7)|((((k&D9)>>9)&t&D9)>>9)|((((k&D7)>>7)&t&D7)>>7)
  else:d=((((u&D9)>>9)&t&D9)>>9)|((((u&D7)>>7)&t&D7)>>7)|((((k&U9)<<9)&t&U9)<<9)|((((k&U7)<<7)&t&U7)<<7)
@@ -83,6 +83,7 @@ def S(d,al,be,p,bm,bk,wm,wk,sd,q):
   if td>=d and(sc>=be or sc<=al):return sc
  mv=G(bm,bk,wm,wk,sd,h)
  if not mv:return p-MT
+ if len(mv)<2:d+=1
  mv.sort(key=lambda m:(m!=tm,-(m>>13).bit_count()))
  bt=-MT-1;bv=mv[0]
  for m in mv:
